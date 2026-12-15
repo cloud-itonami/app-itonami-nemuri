@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-nemuri-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiNemuri",
+  "ontologySha256": "33cbd6d81018559ab43da363c3a16eb904e4350bf6cac67db0d7dd8785054162",
+  "ontologyMetadataSha256": "5f9d23640ef8834701f887230f2ab9d4e155bb7cefe14677f6733a1b0f17a6ee",
+  "sdkTreeSha256": "ada09a10ab1232a7672d5234619ebe0c3491f8329c9e2b5e5c1ac6821407c0fc",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "661864ffc323f1d0dfa6f8077a69c0bc51362af1911198cea27195825e54ca37"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "ca130ef4a3535ed4b4a596b9f14e5425f15b78fcb74951c7efe3e5584aa813c3"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "85ebd429bd689a3eb53d68c7515cdc64879ff0ae928528949df9faeda8a1a286"
+    },
+    {
+      "path": "sdk/ontology/actions/datomizeSchema.ts",
+      "sha256": "a2a045ccac2063e81dcdfc093575718abff18436f378ebbd371e758752ceae5e"
+    },
+    {
+      "path": "sdk/ontology/actions/deployAppviewArtifact.ts",
+      "sha256": "9d2c2893abc56615ef5d55bed7ed29845487021bf150d22e9e39036fbe15f3db"
+    },
+    {
+      "path": "sdk/ontology/actions/healthCheckServer.ts",
+      "sha256": "ddc74eb585bb419032c51caf464ad8b73f0b05566b454aaa9183950864c064ce"
+    },
+    {
+      "path": "sdk/ontology/actions/pauseKotobaPipeline.ts",
+      "sha256": "9760b74c9b0fccf88e660e8912796055c4d1fe6466a59d73d4ffe49fed06a490"
+    },
+    {
+      "path": "sdk/ontology/actions/provisionXrpcEndpoint.ts",
+      "sha256": "a2a58c9ed441d074c02982b3c71a2aeacb7ef01acef01314b6134e221fe5ea2e"
+    },
+    {
+      "path": "sdk/ontology/actions/registerNemuriAgent.ts",
+      "sha256": "14e7d0c3412dc2326db7d5b5b07cd4d43ed32866687c01d38f3c59e67add1ecd"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "b53403551a14ba1980a90645378476a0c3300d0b0b0dcea144bdeeabf829cf9c"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "78b0f3d267651483297442cfffdc05c8f589eea2736d6f1c9081913f8935016f"
+    },
+    {
+      "path": "sdk/ontology/objects/KotobaWorkerPipeline.ts",
+      "sha256": "8ca54295365b53abc0a345e0c0549381ece0d04ef50ec44c57dc403eb67bebe7"
+    },
+    {
+      "path": "sdk/ontology/objects/NemuriAgentRegistry.ts",
+      "sha256": "c64ed407928be9cc1326a3a51d926b0e638ae139740ae7711688b47082fb5872"
+    },
+    {
+      "path": "sdk/ontology/objects/NemuriAppviewArtifact.ts",
+      "sha256": "14dc933c4718def1ff21ea8875054b7514c43c221b4444eda38c5bb6135b2f33"
+    },
+    {
+      "path": "sdk/ontology/objects/NemuriSchemaDefinition.ts",
+      "sha256": "21c2416d61c003338836550f28dfed497fe0980e63a4dc1f01ce0cd4412ae0ab"
+    },
+    {
+      "path": "sdk/ontology/objects/NemuriServerInstance.ts",
+      "sha256": "5aa3caed6fcabf68cd38b04a9ef094963dc118a1946949c77b9233892f730b9a"
+    },
+    {
+      "path": "sdk/ontology/objects/XrpcDispatchEndpoint.ts",
+      "sha256": "51ffa5c7bc1f4992c56487a7887cdd6280ddf38859fb68002577b790056f74dd"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
