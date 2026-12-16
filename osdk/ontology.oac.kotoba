@@ -2,121 +2,141 @@
 ; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
 ; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
 
-(ontology cloud.itonami.nemuriregistryxrpc.ontology
+(ontology cloud.itonami.nemuriontology.ontology
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-nemuri")
-  (:iri-base "https://itonami.cloud/ns/nemuri-registry-xrpc#")
+  (:iri-base "https://itonami.cloud/ns/nemuri-ontology#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
-  (class :nemuri-registry-xrpc/NemuriAgentRegistry
+  (class :nemuri-ontology/NemuriAgentRegistry
     (:extends [:kotoba/Resource])
-    (:implements [:nemuri-registry-xrpc/DomainGovernedArtifact])
-    (:primary-key :nemuri-registry-xrpc/entityId)
-    (:required [:nemuri-registry-xrpc/entityId :nemuri-registry-xrpc/agentName :nemuri-registry-xrpc/registryVersion :nemuri-registry-xrpc/isActive :nemuri-registry-xrpc/lastHeartbeat])
-    (:invariant "An agent must have a unique agentName and cannot be registered twice with the same name.")
-    (:meaning "governs the lifecycle of agent registration within the registry"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :nemuri-ontology/entityId)
+    (:required [:nemuri-ontology/entityId :nemuri-ontology/agentName :nemuri-ontology/agentVersion :nemuri-ontology/registrationTimestamp :nemuri-ontology/isActive])
+    (:invariant "Every NemuriAgentRegistry entry must carry a non-empty validationDigest and an executionMode value from the governed set.")
+    (:meaning "governed-identity"))
 
-  (class :nemuri-registry-xrpc/XrpcDispatchEndpoint
+  (class :nemuri-ontology/NemuriSchemaDefinition
     (:extends [:kotoba/Resource])
-    (:implements [:nemuri-registry-xrpc/DomainGovernedArtifact])
-    (:primary-key :nemuri-registry-xrpc/entityId)
-    (:required [:nemuri-registry-xrpc/entityId :nemuri-registry-xrpc/endpointPath :nemuri-registry-xrpc/dispatchWeight :nemuri-registry-xrpc/isSecure :nemuri-registry-xrpc/lastProvisioned])
-    (:invariant "Each endpoint must have a unique endpointPath and a dispatchWeight between 0.0 and 1.0.")
-    (:meaning "governs the provisioning and routing of XRPC dispatch endpoints"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :nemuri-ontology/entityId)
+    (:required [:nemuri-ontology/entityId :nemuri-ontology/schemaName :nemuri-ontology/schemaVersion :nemuri-ontology/datomCount :nemuri-ontology/lastModified :nemuri-ontology/isMigratable])
+    (:invariant "An XrpcDispatchEndpoint may only route requests when its hosting NemuriServerInstance reports isHealthy=true and egressPermitted=true.")
+    (:meaning "egress-guard"))
 
-  (class :nemuri-registry-xrpc/KotobaWorkerPipeline
+  (class :nemuri-ontology/NemuriServerInstance
     (:extends [:kotoba/Resource])
-    (:implements [:nemuri-registry-xrpc/DomainGovernedArtifact])
-    (:primary-key :nemuri-registry-xrpc/entityId)
-    (:required [:nemuri-registry-xrpc/entityId :nemuri-registry-xrpc/pipelineStage :nemuri-registry-xrpc/taskCount :nemuri-registry-xrpc/isPaused :nemuri-registry-xrpc/startedAt])
-    (:invariant "A pipeline cannot transition from 'complete' back to 'init' without explicit reset.")
-    (:meaning "orchestrates the Kotoba S-form worker pipeline stages"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :nemuri-ontology/entityId)
+    (:required [:nemuri-ontology/entityId :nemuri-ontology/serverHostname :nemuri-ontology/portNumber :nemuri-ontology/uptimeSeconds :nemuri-ontology/startedAt :nemuri-ontology/isHealthy])
+    (:invariant "A NemuriAppviewArtifact is considered deployed only when its validationDigest matches the digest computed at deploy time.")
+    (:meaning "integrity-verification"))
 
-  (class :nemuri-registry-xrpc/NemuriAppviewArtifact
+  (class :nemuri-ontology/XrpcDispatchEndpoint
     (:extends [:kotoba/Resource])
-    (:implements [:nemuri-registry-xrpc/DomainGovernedArtifact])
-    (:primary-key :nemuri-registry-xrpc/entityId)
-    (:required [:nemuri-registry-xrpc/entityId :nemuri-registry-xrpc/artifactId :nemuri-registry-xrpc/migrationVersion :nemuri-registry-xrpc/isDeployed :nemuri-registry-xrpc/deployedAt])
-    (:invariant "An artifact cannot be deployed if its migrationVersion is lower than the current schema version.")
-    (:meaning "governs deployment and versioning of appview artifacts"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :nemuri-ontology/entityId)
+    (:required [:nemuri-ontology/entityId :nemuri-ontology/endpointPath :nemuri-ontology/dispatchMethod :nemuri-ontology/requestCount :nemuri-ontology/provisionedAt :nemuri-ontology/isActive])
+    (:invariant "A KotobaWorkerPipeline with isPaused=true must not accept new schema processing or artifact deployment requests.")
+    (:meaning "execution-control"))
 
-  (class :nemuri-registry-xrpc/NemuriServerInstance
+  (class :nemuri-ontology/NemuriAppviewArtifact
     (:extends [:kotoba/Resource])
-    (:implements [:nemuri-registry-xrpc/DomainGovernedArtifact])
-    (:primary-key :nemuri-registry-xrpc/entityId)
-    (:required [:nemuri-registry-xrpc/entityId :nemuri-registry-xrpc/instanceName :nemuri-registry-xrpc/langgraphVersion :nemuri-registry-xrpc/isHealthy :nemuri-registry-xrpc/lastHealthCheck])
-    (:invariant "A server instance must report isHealthy=true within the last 60 seconds or be flagged for restart.")
-    (:meaning "supervises the health and configuration of Nemuri server instances"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :nemuri-ontology/entityId)
+    (:required [:nemuri-ontology/entityId :nemuri-ontology/artifactName :nemuri-ontology/artifactVersion :nemuri-ontology/bundleSizeBytes :nemuri-ontology/deployedAt :nemuri-ontology/isDeployed])
+    (:invariant "A NemuriSchemaDefinition with isMigratable=false must not be linked to any KotobaWorkerPipeline that has executed a migration action.")
+    (:meaning "migration-governance"))
 
-  (class :nemuri-registry-xrpc/NemuriSchemaDefinition
+  (class :nemuri-ontology/KotobaWorkerPipeline
     (:extends [:kotoba/Resource])
-    (:implements [:nemuri-registry-xrpc/DomainGovernedArtifact])
-    (:primary-key :nemuri-registry-xrpc/entityId)
-    (:required [:nemuri-registry-xrpc/entityId :nemuri-registry-xrpc/schemaName :nemuri-registry-xrpc/datomCount :nemuri-registry-xrpc/isCanonical :nemuri-registry-xrpc/lastModified])
-    (:invariant "A schema definition must have datomCount > 0 and cannot be marked canonical if a newer version exists.")
-    (:meaning "ensures schema definitions are correctly datomized for storage"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :nemuri-ontology/entityId)
+    (:required [:nemuri-ontology/entityId :nemuri-ontology/pipelineName :nemuri-ontology/workerCount :nemuri-ontology/throughputPerSecond :nemuri-ontology/lastRunAt :nemuri-ontology/isPaused])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "Kotoba S-form worker pipeline that orchestrates Nemuri appview processing and XRPC dispatch."))
 
-  (relation :nemuri-registry-xrpc/agentRegistryEndpoint
-    (:from :nemuri-registry-xrpc/NemuriAgentRegistry)
-    (:to :nemuri-registry-xrpc/XrpcDispatchEndpoint)
-    (:foreign-key :nemuri-registry-xrpc/entityId))
+  (relation :nemuri-ontology/agentAssignedToServer
+    (:from :nemuri-ontology/NemuriAgentRegistry)
+    (:to :nemuri-ontology/NemuriServerInstance)
+    (:foreign-key :nemuri-ontology/entityId))
 
-  (relation :nemuri-registry-xrpc/pipelineAppviewArtifact
-    (:from :nemuri-registry-xrpc/KotobaWorkerPipeline)
-    (:to :nemuri-registry-xrpc/NemuriAppviewArtifact)
-    (:foreign-key :nemuri-registry-xrpc/entityId))
+  (relation :nemuri-ontology/serverHostsEndpoint
+    (:from :nemuri-ontology/NemuriServerInstance)
+    (:to :nemuri-ontology/XrpcDispatchEndpoint)
+    (:foreign-key :nemuri-ontology/entityId))
 
-  (relation :nemuri-registry-xrpc/serverInstanceEndpoint
-    (:from :nemuri-registry-xrpc/NemuriServerInstance)
-    (:to :nemuri-registry-xrpc/XrpcDispatchEndpoint)
-    (:foreign-key :nemuri-registry-xrpc/entityId))
+  (relation :nemuri-ontology/endpointRoutesToArtifact
+    (:from :nemuri-ontology/XrpcDispatchEndpoint)
+    (:to :nemuri-ontology/NemuriAppviewArtifact)
+    (:foreign-key :nemuri-ontology/entityId))
 
-  (relation :nemuri-registry-xrpc/schemaArtifactDefinition
-    (:from :nemuri-registry-xrpc/NemuriSchemaDefinition)
-    (:to :nemuri-registry-xrpc/NemuriAppviewArtifact)
-    (:foreign-key :nemuri-registry-xrpc/entityId))
+  (relation :nemuri-ontology/pipelineProcessesSchema
+    (:from :nemuri-ontology/KotobaWorkerPipeline)
+    (:to :nemuri-ontology/NemuriSchemaDefinition)
+    (:foreign-key :nemuri-ontology/entityId))
 
-  (relation :nemuri-registry-xrpc/registryServerInstance
-    (:from :nemuri-registry-xrpc/NemuriAgentRegistry)
-    (:to :nemuri-registry-xrpc/NemuriServerInstance)
-    (:foreign-key :nemuri-registry-xrpc/entityId))
+  (relation :nemuri-ontology/pipelineDeploysArtifact
+    (:from :nemuri-ontology/KotobaWorkerPipeline)
+    (:to :nemuri-ontology/NemuriAppviewArtifact)
+    (:foreign-key :nemuri-ontology/entityId))
 
-  (action :nemuri-registry-xrpc/register-nemuri-agent
-    (:target :nemuri-registry-xrpc/NemuriAgentRegistry)
+  (cross-relation :nemuri-ontology/nemuriOntologyToRepositoryAnchor
+    (:from :nemuri-ontology/NemuriAgentRegistry)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :nemuri-ontology/repositoryAnchorId))
+
+  (cross-relation :nemuri-ontology/nemuriOntologyToCanonicalParent
+    (:from :nemuri-ontology/NemuriAgentRegistry)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :nemuri-ontology/canonicalTargetId))
+
+  (action :nemuri-ontology/register-nemuri-agent
+    (:target :nemuri-ontology/NemuriAgentRegistry)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Registers a new Nemuri agent in the registry and activates it."))
+    (:meaning "Registers a new Nemuri agent in the ontology with validation digest and execution mode binding."))
 
-  (action :nemuri-registry-xrpc/provision-xrpc-endpoint
-    (:target :nemuri-registry-xrpc/XrpcDispatchEndpoint)
+  (action :nemuri-ontology/provision-xrpc-endpoint
+    (:target :nemuri-ontology/XrpcDispatchEndpoint)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Provisions a new XRPC dispatch endpoint and links it to the agent registry."))
+    (:meaning "Provisions a new XRPC dispatch endpoint and binds it to a Nemuri server instance."))
 
-  (action :nemuri-registry-xrpc/pause-kotoba-pipeline
-    (:target :nemuri-registry-xrpc/KotobaWorkerPipeline)
+  (action :nemuri-ontology/deploy-appview-artifact
+    (:target :nemuri-ontology/NemuriAppviewArtifact)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Pauses the Kotoba worker pipeline to prevent further task dispatch."))
+    (:meaning "Deploys a Nemuri appview artifact bundle and validates its integrity digest."))
 
-  (action :nemuri-registry-xrpc/deploy-appview-artifact
-    (:target :nemuri-registry-xrpc/NemuriAppviewArtifact)
+  (action :nemuri-ontology/pause-kotoba-pipeline
+    (:target :nemuri-ontology/KotobaWorkerPipeline)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Deploys a new version of the appview artifact and runs migrations."))
+    (:meaning "Pauses the Kotoba worker pipeline to prevent further processing until resumed."))
 
-  (action :nemuri-registry-xrpc/health-check-server
-    (:target :nemuri-registry-xrpc/NemuriServerInstance)
+  (action :nemuri-ontology/health-check-server
+    (:target :nemuri-ontology/NemuriServerInstance)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Performs a health check on the server instance and updates its status."))
+    (:meaning "Executes a health check against a Nemuri server instance and updates its isHealthy property."))
 
-  (action :nemuri-registry-xrpc/datomize-schema
-    (:target :nemuri-registry-xrpc/NemuriSchemaDefinition)
+  (action :nemuri-ontology/datomize-schema
+    (:target :nemuri-ontology/NemuriSchemaDefinition)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Runs the edn-datomize script to convert the schema definition into datoms."))
+    (:meaning "Datomizes an EDN schema definition into the Nemuri structured data format."))
 
 )

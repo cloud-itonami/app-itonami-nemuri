@@ -1,0 +1,30 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-nemuri
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.nemuriontology.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-nemuri")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 3)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "clj/README.md")
+    (:md/role :readme)
+    (:md/bytes 428)
+    (:md/sha256 "f2a74abd535babd67c7a2223ea6cc282ecd1ea5f07443241fd1f5a8388d8bf87"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "docs/AGENTS.md")
+    (:md/role :doc)
+    (:md/bytes 7055)
+    (:md/sha256 "9ef3b7bccabd07821d04a226bd8d5392b9c9719d56790ad2c6138955e5f9eac3"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "docs/adr/2607061200-nemuri-appview-worker-xrpc-dispatch.md")
+    (:md/role :adr)
+    (:md/bytes 11780)
+    (:md/sha256 "5feed6b1c125125b4e2a7cb2acb7b6b75a9c9dcf9936e6f0987003b957f2a4d0"))
+
+)

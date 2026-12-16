@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace pauseKotobaPipeline {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -44,26 +50,38 @@ export namespace pauseKotobaPipeline {
     isPaused: {
       displayName: 'IsPaused';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'boolean';
     };
-    pipelineStage: {
-      displayName: 'PipelineStage';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    startedAt: {
-      displayName: 'StartedAt';
+    lastRunAt: {
+      displayName: 'LastRunAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
     };
-    taskCount: {
-      displayName: 'TaskCount';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    pipelineName: {
+      displayName: 'PipelineName';
       multiplicity: false;
       nullable: false;
-      type: 'integer';
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    throughputPerSecond: {
+      displayName: 'ThroughputPerSecond';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -77,12 +95,20 @@ export namespace pauseKotobaPipeline {
       nullable: false;
       type: 'string';
     };
+    workerCount: {
+      displayName: 'WorkerCount';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
+    };
   };
 
   /**
-   * Pauses the Kotoba worker pipeline to prevent further task dispatch.
+   * Pauses the Kotoba worker pipeline to prevent further processing until resumed.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -93,23 +119,29 @@ export namespace pauseKotobaPipeline {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isPaused: ActionParam.PrimitiveType<'boolean'>;
+    readonly isPaused?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly pipelineStage: ActionParam.PrimitiveType<'string'>;
+    readonly lastRunAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly startedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly taskCount: ActionParam.PrimitiveType<'integer'>;
+    readonly pipelineName: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly throughputPerSecond: ActionParam.PrimitiveType<'double'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
+
+    readonly workerCount: ActionParam.PrimitiveType<'integer'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Pauses the Kotoba worker pipeline to prevent further task dispatch.
+     * Pauses the Kotoba worker pipeline to prevent further processing until resumed.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: pauseKotobaPipeline.Params,
@@ -124,28 +156,32 @@ export namespace pauseKotobaPipeline {
 }
 
 /**
- * Pauses the Kotoba worker pipeline to prevent further task dispatch.
+ * Pauses the Kotoba worker pipeline to prevent further processing until resumed.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isPaused
- * @param {ActionParam.PrimitiveType<"string">} pipelineStage
- * @param {ActionParam.PrimitiveType<"timestamp">} [startedAt]
- * @param {ActionParam.PrimitiveType<"integer">} taskCount
+ * @param {ActionParam.PrimitiveType<"boolean">} [isPaused]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastRunAt]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} pipelineName
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"double">} throughputPerSecond
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
+ * @param {ActionParam.PrimitiveType<"integer">} workerCount
  */
 export interface pauseKotobaPipeline extends ActionDefinition<pauseKotobaPipeline.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'pauseKotobaPipeline';
-    description: 'Pauses the Kotoba worker pipeline to prevent further task dispatch.';
+    description: 'Pauses the Kotoba worker pipeline to prevent further processing until resumed.';
     displayName: 'Pause Kotoba Pipeline';
     modifiedEntities: {
       KotobaWorkerPipeline: {

@@ -1,8 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { NemuriAgentRegistry } from './NemuriAgentRegistry.js';
 import type { NemuriServerInstance } from './NemuriServerInstance.js';
+import type { NemuriAppviewArtifact } from './NemuriAppviewArtifact.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,24 +18,34 @@ import type {
 
 export namespace XrpcDispatchEndpoint {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'dispatchWeight'
+    | 'dispatchMethod'
     | 'egressPermitted'
     | 'endpointPath'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isSecure'
-    | 'lastProvisioned'
+    | 'isActive'
+    | 'ontologyVerificationState'
+    | 'provisionedAt'
+    | 'repositoryAnchorId'
+    | 'requestCount'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly registryEntry: $SingleLinkAccessor<NemuriAgentRegistry>;
-    readonly serverInstance: $SingleLinkAccessor<NemuriServerInstance>;
+    readonly hostingServer: $SingleLinkAccessor<NemuriServerInstance>;
+    readonly routedArtifacts: NemuriAppviewArtifact.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -45,9 +55,9 @@ export namespace XrpcDispatchEndpoint {
     /**
      *   property status: active
      *
-     *   display name: 'DispatchWeight'
+     *   display name: 'DispatchMethod'
      */
-    readonly dispatchWeight: $PropType['double'] | undefined;
+    readonly dispatchMethod: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -81,15 +91,33 @@ export namespace XrpcDispatchEndpoint {
     /**
      *   property status: active
      *
-     *   display name: 'IsSecure'
+     *   display name: 'IsActive'
      */
-    readonly isSecure: $PropType['boolean'] | undefined;
+    readonly isActive: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastProvisioned'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastProvisioned: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ProvisionedAt'
+     */
+    readonly provisionedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RequestCount'
+     */
+    readonly requestCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -132,7 +160,7 @@ export interface XrpcDispatchEndpoint extends $ObjectTypeDefinition {
     strictProps: XrpcDispatchEndpoint.StrictProps;
     requiredProps: 'entityId';
     apiName: 'XrpcDispatchEndpoint';
-    description: 'Represents an XRPC endpoint used for agent-to-agent communication and dispatch routing.';
+    description: 'Provisioned XRPC endpoint that routes AT Protocol requests to Nemuri server instances.';
     displayName: 'XRPC Dispatch Endpoint';
     icon: {
       type: 'blueprint';
@@ -141,19 +169,25 @@ export interface XrpcDispatchEndpoint extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      registryEntry: $ObjectMetadata.Link<NemuriAgentRegistry, false>;
-      serverInstance: $ObjectMetadata.Link<NemuriServerInstance, false>;
+      hostingServer: $ObjectMetadata.Link<NemuriServerInstance, false>;
+      routedArtifacts: $ObjectMetadata.Link<NemuriAppviewArtifact, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -163,9 +197,9 @@ export interface XrpcDispatchEndpoint extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DispatchWeight'
+       *   display name: 'DispatchMethod'
        */
-      dispatchWeight: $PropertyDef<'double', 'nullable', 'single'>;
+      dispatchMethod: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -199,15 +233,33 @@ export interface XrpcDispatchEndpoint extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsSecure'
+       *   display name: 'IsActive'
        */
-      isSecure: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastProvisioned'
+       *   display name: 'OntologyVerificationState'
        */
-      lastProvisioned: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ProvisionedAt'
+       */
+      provisionedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RequestCount'
+       */
+      requestCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *

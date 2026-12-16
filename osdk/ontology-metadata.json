@@ -2,7 +2,7 @@
   "actionTypes": {
     "datomize-schema": {
       "apiName": "datomize-schema",
-      "description": "Runs the edn-datomize script to convert the schema definition into datoms.",
+      "description": "Datomizes an EDN schema definition into the Nemuri structured data format.",
       "displayName": "Datomize Schema",
       "operations": [
         {
@@ -11,6 +11,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -109,13 +118,13 @@
             }
           }
         },
-        "isCanonical": {
+        "isMigratable": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsCanonical",
-          "required": true,
+          "displayName": "IsMigratable",
+          "required": false,
           "typeClasses": []
         },
         "lastModified": {
@@ -127,12 +136,39 @@
           "required": false,
           "typeClasses": []
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
         "schemaName": {
           "dataType": {
             "type": "string"
           },
           "description": "",
           "displayName": "SchemaName",
+          "required": true,
+          "typeClasses": []
+        },
+        "schemaVersion": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SchemaVersion",
           "required": true,
           "typeClasses": []
         },
@@ -160,7 +196,7 @@
     },
     "deploy-appview-artifact": {
       "apiName": "deploy-appview-artifact",
-      "description": "Deploys a new version of the appview artifact and runs migrations.",
+      "description": "Deploys a Nemuri appview artifact bundle and validates its integrity digest.",
       "displayName": "Deploy Appview Artifact",
       "operations": [
         {
@@ -169,13 +205,40 @@
         }
       ],
       "parameters": {
-        "artifactId": {
+        "artifactName": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ArtifactId",
+          "displayName": "ArtifactName",
           "required": true,
+          "typeClasses": []
+        },
+        "artifactVersion": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ArtifactVersion",
+          "required": true,
+          "typeClasses": []
+        },
+        "bundleSizeBytes": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "BundleSizeBytes",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -282,16 +345,25 @@
           },
           "description": "",
           "displayName": "IsDeployed",
-          "required": true,
+          "required": false,
           "typeClasses": []
         },
-        "migrationVersion": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "MigrationVersion",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -318,7 +390,7 @@
     },
     "health-check-server": {
       "apiName": "health-check-server",
-      "description": "Performs a health check on the server instance and updates its status.",
+      "description": "Executes a health check against a Nemuri server instance and updates its isHealthy property.",
       "displayName": "Health Check Server",
       "operations": [
         {
@@ -327,6 +399,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -416,39 +497,57 @@
             }
           }
         },
-        "instanceName": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "InstanceName",
-          "required": true,
-          "typeClasses": []
-        },
         "isHealthy": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
           "displayName": "IsHealthy",
-          "required": true,
+          "required": false,
           "typeClasses": []
         },
-        "langgraphVersion": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "LanggraphVersion",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "portNumber": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "PortNumber",
           "required": true,
           "typeClasses": []
         },
-        "lastHealthCheck": {
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "serverHostname": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ServerHostname",
+          "required": true,
+          "typeClasses": []
+        },
+        "startedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "LastHealthCheck",
+          "displayName": "StartedAt",
           "required": false,
           "typeClasses": []
         },
@@ -459,6 +558,15 @@
           "description": "",
           "displayName": "UpdatedAt",
           "required": false,
+          "typeClasses": []
+        },
+        "uptimeSeconds": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "UptimeSeconds",
+          "required": true,
           "typeClasses": []
         },
         "validationDigest": {
@@ -476,7 +584,7 @@
     },
     "pause-kotoba-pipeline": {
       "apiName": "pause-kotoba-pipeline",
-      "description": "Pauses the Kotoba worker pipeline to prevent further task dispatch.",
+      "description": "Pauses the Kotoba worker pipeline to prevent further processing until resumed.",
       "displayName": "Pause Kotoba Pipeline",
       "operations": [
         {
@@ -485,6 +593,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -580,33 +697,51 @@
           },
           "description": "",
           "displayName": "IsPaused",
-          "required": true,
+          "required": false,
           "typeClasses": []
         },
-        "pipelineStage": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "PipelineStage",
-          "required": true,
-          "typeClasses": []
-        },
-        "startedAt": {
+        "lastRunAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "StartedAt",
+          "displayName": "LastRunAt",
           "required": false,
           "typeClasses": []
         },
-        "taskCount": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "TaskCount",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "pipelineName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PipelineName",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "throughputPerSecond": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "ThroughputPerSecond",
           "required": true,
           "typeClasses": []
         },
@@ -627,6 +762,15 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
+        },
+        "workerCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "WorkerCount",
+          "required": true,
+          "typeClasses": []
         }
       },
       "rid": "ri.action.pause-kotoba-pipeline",
@@ -634,7 +778,7 @@
     },
     "provision-xrpc-endpoint": {
       "apiName": "provision-xrpc-endpoint",
-      "description": "Provisions a new XRPC dispatch endpoint and links it to the agent registry.",
+      "description": "Provisions a new XRPC dispatch endpoint and binds it to a Nemuri server instance.",
       "displayName": "Provision XRPC Endpoint",
       "operations": [
         {
@@ -643,6 +787,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -652,12 +805,12 @@
           "required": true,
           "typeClasses": []
         },
-        "dispatchWeight": {
+        "dispatchMethod": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "DispatchWeight",
+          "displayName": "DispatchMethod",
           "required": true,
           "typeClasses": []
         },
@@ -750,22 +903,49 @@
             }
           }
         },
-        "isSecure": {
+        "isActive": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsSecure",
-          "required": true,
+          "displayName": "IsActive",
+          "required": false,
           "typeClasses": []
         },
-        "lastProvisioned": {
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "provisionedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "LastProvisioned",
+          "displayName": "ProvisionedAt",
           "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "requestCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "RequestCount",
+          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -792,7 +972,7 @@
     },
     "register-nemuri-agent": {
       "apiName": "register-nemuri-agent",
-      "description": "Registers a new Nemuri agent in the registry and activates it.",
+      "description": "Registers a new Nemuri agent in the ontology with validation digest and execution mode binding.",
       "displayName": "Register Nemuri Agent",
       "operations": [
         {
@@ -808,6 +988,24 @@
           "description": "",
           "displayName": "AgentName",
           "required": true,
+          "typeClasses": []
+        },
+        "agentVersion": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "AgentVersion",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -905,25 +1103,34 @@
           },
           "description": "",
           "displayName": "IsActive",
-          "required": true,
+          "required": false,
           "typeClasses": []
         },
-        "lastHeartbeat": {
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "registrationTimestamp": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "LastHeartbeat",
-          "required": false,
+          "displayName": "RegistrationTimestamp",
+          "required": true,
           "typeClasses": []
         },
-        "registryVersion": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "RegistryVersion",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -951,117 +1158,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-nemuri under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "KotobaWorkerPipeline": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1070,10 +1269,18 @@
       },
       "linkTypes": [
         {
-          "apiName": "processedArtifacts",
+          "apiName": "processedSchemas",
           "cardinality": "MANY",
-          "displayName": "processedArtifacts",
-          "linkTypeRid": "ri.KotobaWorkerPipeline.pipeline-appview-artifact.NemuriAppviewArtifact",
+          "displayName": "processedSchemas",
+          "linkTypeRid": "ri.KotobaWorkerPipeline.pipeline-processes-schema.NemuriSchemaDefinition",
+          "objectTypeApiName": "NemuriSchemaDefinition",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "deployedArtifacts",
+          "cardinality": "MANY",
+          "displayName": "deployedArtifacts",
+          "linkTypeRid": "ri.KotobaWorkerPipeline.pipeline-deploys-artifact.NemuriAppviewArtifact",
           "objectTypeApiName": "NemuriAppviewArtifact",
           "status": "ACTIVE"
         }
@@ -1082,7 +1289,7 @@
         "aliases": [],
         "apiName": "KotobaWorkerPipeline",
         "datasources": [],
-        "description": "Models the Kotoba S-form worker pipeline that processes Nemuri appview tasks via WASM.",
+        "description": "Kotoba S-form worker pipeline that orchestrates Nemuri appview processing and XRPC dispatch.",
         "displayName": "Kotoba Worker Pipeline",
         "icon": {
           "color": "#2D72D2",
@@ -1092,6 +1299,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.KotobaWorkerPipeline.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1164,36 +1383,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "pipelineStage": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "PipelineStage",
-            "rid": "ri.KotobaWorkerPipeline.pipelineStage",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "startedAt": {
+          "lastRunAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "StartedAt",
-            "rid": "ri.KotobaWorkerPipeline.startedAt",
+            "displayName": "LastRunAt",
+            "rid": "ri.KotobaWorkerPipeline.lastRunAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "taskCount": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "TaskCount",
-            "rid": "ri.KotobaWorkerPipeline.taskCount",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.KotobaWorkerPipeline.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "pipelineName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PipelineName",
+            "rid": "ri.KotobaWorkerPipeline.pipelineName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.KotobaWorkerPipeline.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "throughputPerSecond": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "ThroughputPerSecond",
+            "rid": "ri.KotobaWorkerPipeline.throughputPerSecond",
             "status": {
               "type": "active"
             },
@@ -1223,6 +1466,18 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
+          },
+          "workerCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "WorkerCount",
+            "rid": "ri.KotobaWorkerPipeline.workerCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
           }
         },
         "rid": "ri.KotobaWorkerPipeline",
@@ -1234,7 +1489,7 @@
     "NemuriAgentRegistry": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1243,19 +1498,29 @@
       },
       "linkTypes": [
         {
-          "apiName": "registeredEndpoints",
+          "apiName": "serverInstances",
           "cardinality": "MANY",
-          "displayName": "registeredEndpoints",
-          "linkTypeRid": "ri.NemuriAgentRegistry.agent-registry-endpoint.XrpcDispatchEndpoint",
-          "objectTypeApiName": "XrpcDispatchEndpoint",
+          "displayName": "serverInstances",
+          "linkTypeRid": "ri.NemuriAgentRegistry.agent-assigned-to-server.NemuriServerInstance",
+          "objectTypeApiName": "NemuriServerInstance",
           "status": "ACTIVE"
         },
         {
-          "apiName": "managedInstances",
-          "cardinality": "MANY",
-          "displayName": "managedInstances",
-          "linkTypeRid": "ri.NemuriAgentRegistry.registry-server-instance.NemuriServerInstance",
-          "objectTypeApiName": "NemuriServerInstance",
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.nemuri-ontology-to-repository-anchor.NemuriAgentRegistry",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.nemuri-ontology-to-canonical-parent.NemuriAgentRegistry",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1263,8 +1528,8 @@
         "aliases": [],
         "apiName": "NemuriAgentRegistry",
         "datasources": [],
-        "description": "Tracks registered Nemuri agents and their operational status within the registry.",
-        "displayName": "Agent Registry",
+        "description": "Registry entry for a Nemuri agent that participates in the Kotoba pipeline and XRPC dispatch network.",
+        "displayName": "Nemuri Agent Registry",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1279,6 +1544,30 @@
             },
             "displayName": "AgentName",
             "rid": "ri.NemuriAgentRegistry.agentName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "agentVersion": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "AgentVersion",
+            "rid": "ri.NemuriAgentRegistry.agentVersion",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.NemuriAgentRegistry.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1357,24 +1646,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastHeartbeat": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "LastHeartbeat",
-            "rid": "ri.NemuriAgentRegistry.lastHeartbeat",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.NemuriAgentRegistry.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "registryVersion": {
+          "registrationTimestamp": {
             "dataType": {
-              "type": "integer"
+              "type": "timestamp"
             },
-            "displayName": "RegistryVersion",
-            "rid": "ri.NemuriAgentRegistry.registryVersion",
+            "displayName": "RegistrationTimestamp",
+            "rid": "ri.NemuriAgentRegistry.registrationTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.NemuriAgentRegistry.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1415,7 +1716,7 @@
     "NemuriAppviewArtifact": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1424,21 +1725,21 @@
       },
       "linkTypes": [
         {
-          "apiName": "pipeline",
+          "apiName": "routingEndpoint",
           "cardinality": "ONE",
-          "displayName": "pipeline",
+          "displayName": "routingEndpoint",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.KotobaWorkerPipeline.pipeline-appview-artifact.NemuriAppviewArtifact",
-          "objectTypeApiName": "KotobaWorkerPipeline",
+          "linkTypeRid": "ri.XrpcDispatchEndpoint.endpoint-routes-to-artifact.NemuriAppviewArtifact",
+          "objectTypeApiName": "XrpcDispatchEndpoint",
           "status": "ACTIVE"
         },
         {
-          "apiName": "schemaDefinition",
+          "apiName": "deployingPipeline",
           "cardinality": "ONE",
-          "displayName": "schemaDefinition",
+          "displayName": "deployingPipeline",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.NemuriSchemaDefinition.schema-artifact-definition.NemuriAppviewArtifact",
-          "objectTypeApiName": "NemuriSchemaDefinition",
+          "linkTypeRid": "ri.KotobaWorkerPipeline.pipeline-deploys-artifact.NemuriAppviewArtifact",
+          "objectTypeApiName": "KotobaWorkerPipeline",
           "status": "ACTIVE"
         }
       ],
@@ -1446,8 +1747,8 @@
         "aliases": [],
         "apiName": "NemuriAppviewArtifact",
         "datasources": [],
-        "description": "Represents a deployed appview artifact including its WASM bundle, migrations, and configuration.",
-        "displayName": "Appview Artifact",
+        "description": "Deployed appview artifact (WASM/JS bundle) that renders Nemuri views via the Kotoba worker pipeline.",
+        "displayName": "Nemuri Appview Artifact",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1456,12 +1757,48 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "artifactId": {
+          "artifactName": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ArtifactId",
-            "rid": "ri.NemuriAppviewArtifact.artifactId",
+            "displayName": "ArtifactName",
+            "rid": "ri.NemuriAppviewArtifact.artifactName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "artifactVersion": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ArtifactVersion",
+            "rid": "ri.NemuriAppviewArtifact.artifactVersion",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "bundleSizeBytes": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "BundleSizeBytes",
+            "rid": "ri.NemuriAppviewArtifact.bundleSizeBytes",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.NemuriAppviewArtifact.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1552,12 +1889,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "migrationVersion": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "MigrationVersion",
-            "rid": "ri.NemuriAppviewArtifact.migrationVersion",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.NemuriAppviewArtifact.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.NemuriAppviewArtifact.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1598,7 +1947,7 @@
     "NemuriSchemaDefinition": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1607,11 +1956,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "governedArtifacts",
-          "cardinality": "MANY",
-          "displayName": "governedArtifacts",
-          "linkTypeRid": "ri.NemuriSchemaDefinition.schema-artifact-definition.NemuriAppviewArtifact",
-          "objectTypeApiName": "NemuriAppviewArtifact",
+          "apiName": "processingPipeline",
+          "cardinality": "ONE",
+          "displayName": "processingPipeline",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.KotobaWorkerPipeline.pipeline-processes-schema.NemuriSchemaDefinition",
+          "objectTypeApiName": "KotobaWorkerPipeline",
           "status": "ACTIVE"
         }
       ],
@@ -1619,8 +1969,8 @@
         "aliases": [],
         "apiName": "NemuriSchemaDefinition",
         "datasources": [],
-        "description": "Represents a Nemuri schema definition (schema.edn) used for datomization and data modeling.",
-        "displayName": "Schema Definition",
+        "description": "Datomized EDN schema definition used by the Nemuri pipeline for structured data transformation.",
+        "displayName": "Nemuri Schema Definition",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1629,6 +1979,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.NemuriSchemaDefinition.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1701,12 +2063,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isCanonical": {
+          "isMigratable": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsCanonical",
-            "rid": "ri.NemuriSchemaDefinition.isCanonical",
+            "displayName": "IsMigratable",
+            "rid": "ri.NemuriSchemaDefinition.isMigratable",
             "status": {
               "type": "active"
             },
@@ -1725,12 +2087,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.NemuriSchemaDefinition.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.NemuriSchemaDefinition.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "schemaName": {
             "dataType": {
               "type": "string"
             },
             "displayName": "SchemaName",
             "rid": "ri.NemuriSchemaDefinition.schemaName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "schemaVersion": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SchemaVersion",
+            "rid": "ri.NemuriSchemaDefinition.schemaVersion",
             "status": {
               "type": "active"
             },
@@ -1771,7 +2169,7 @@
     "NemuriServerInstance": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1780,20 +2178,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "servedEndpoints",
-          "cardinality": "MANY",
-          "displayName": "servedEndpoints",
-          "linkTypeRid": "ri.NemuriServerInstance.server-instance-endpoint.XrpcDispatchEndpoint",
-          "objectTypeApiName": "XrpcDispatchEndpoint",
+          "apiName": "registeredAgents",
+          "cardinality": "ONE",
+          "displayName": "registeredAgents",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.NemuriAgentRegistry.agent-assigned-to-server.NemuriServerInstance",
+          "objectTypeApiName": "NemuriAgentRegistry",
           "status": "ACTIVE"
         },
         {
-          "apiName": "registry",
-          "cardinality": "ONE",
-          "displayName": "registry",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.NemuriAgentRegistry.registry-server-instance.NemuriServerInstance",
-          "objectTypeApiName": "NemuriAgentRegistry",
+          "apiName": "dispatchEndpoints",
+          "cardinality": "MANY",
+          "displayName": "dispatchEndpoints",
+          "linkTypeRid": "ri.NemuriServerInstance.server-hosts-endpoint.XrpcDispatchEndpoint",
+          "objectTypeApiName": "XrpcDispatchEndpoint",
           "status": "ACTIVE"
         }
       ],
@@ -1801,8 +2199,8 @@
         "aliases": [],
         "apiName": "NemuriServerInstance",
         "datasources": [],
-        "description": "Tracks a running Nemuri server instance including its Clojure runtime and LangGraph configuration.",
-        "displayName": "Server Instance",
+        "description": "Running server instance that hosts the Nemuri XRPC and Kotoba pipeline services.",
+        "displayName": "Nemuri Server Instance",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1811,6 +2209,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.NemuriServerInstance.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1871,18 +2281,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "instanceName": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "InstanceName",
-            "rid": "ri.NemuriServerInstance.instanceName",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "isHealthy": {
             "dataType": {
               "type": "boolean"
@@ -1895,24 +2293,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "langgraphVersion": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "LanggraphVersion",
-            "rid": "ri.NemuriServerInstance.langgraphVersion",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.NemuriServerInstance.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastHealthCheck": {
+          "portNumber": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "PortNumber",
+            "rid": "ri.NemuriServerInstance.portNumber",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.NemuriServerInstance.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "serverHostname": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ServerHostname",
+            "rid": "ri.NemuriServerInstance.serverHostname",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "startedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "LastHealthCheck",
-            "rid": "ri.NemuriServerInstance.lastHealthCheck",
+            "displayName": "StartedAt",
+            "rid": "ri.NemuriServerInstance.startedAt",
             "status": {
               "type": "active"
             },
@@ -1925,6 +2359,18 @@
             },
             "displayName": "UpdatedAt",
             "rid": "ri.NemuriServerInstance.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "uptimeSeconds": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "UptimeSeconds",
+            "rid": "ri.NemuriServerInstance.uptimeSeconds",
             "status": {
               "type": "active"
             },
@@ -1953,7 +2399,7 @@
     "XrpcDispatchEndpoint": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1962,21 +2408,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "registryEntry",
+          "apiName": "hostingServer",
           "cardinality": "ONE",
-          "displayName": "registryEntry",
+          "displayName": "hostingServer",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.NemuriAgentRegistry.agent-registry-endpoint.XrpcDispatchEndpoint",
-          "objectTypeApiName": "NemuriAgentRegistry",
+          "linkTypeRid": "ri.NemuriServerInstance.server-hosts-endpoint.XrpcDispatchEndpoint",
+          "objectTypeApiName": "NemuriServerInstance",
           "status": "ACTIVE"
         },
         {
-          "apiName": "serverInstance",
-          "cardinality": "ONE",
-          "displayName": "serverInstance",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.NemuriServerInstance.server-instance-endpoint.XrpcDispatchEndpoint",
-          "objectTypeApiName": "NemuriServerInstance",
+          "apiName": "routedArtifacts",
+          "cardinality": "MANY",
+          "displayName": "routedArtifacts",
+          "linkTypeRid": "ri.XrpcDispatchEndpoint.endpoint-routes-to-artifact.NemuriAppviewArtifact",
+          "objectTypeApiName": "NemuriAppviewArtifact",
           "status": "ACTIVE"
         }
       ],
@@ -1984,7 +2429,7 @@
         "aliases": [],
         "apiName": "XrpcDispatchEndpoint",
         "datasources": [],
-        "description": "Represents an XRPC endpoint used for agent-to-agent communication and dispatch routing.",
+        "description": "Provisioned XRPC endpoint that routes AT Protocol requests to Nemuri server instances.",
         "displayName": "XRPC Dispatch Endpoint",
         "icon": {
           "color": "#2D72D2",
@@ -1994,6 +2439,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.XrpcDispatchEndpoint.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -2006,12 +2463,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "dispatchWeight": {
+          "dispatchMethod": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "DispatchWeight",
-            "rid": "ri.XrpcDispatchEndpoint.dispatchWeight",
+            "displayName": "DispatchMethod",
+            "rid": "ri.XrpcDispatchEndpoint.dispatchMethod",
             "status": {
               "type": "active"
             },
@@ -2078,24 +2535,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isSecure": {
+          "isActive": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsSecure",
-            "rid": "ri.XrpcDispatchEndpoint.isSecure",
+            "displayName": "IsActive",
+            "rid": "ri.XrpcDispatchEndpoint.isActive",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastProvisioned": {
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.XrpcDispatchEndpoint.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "provisionedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "LastProvisioned",
-            "rid": "ri.XrpcDispatchEndpoint.lastProvisioned",
+            "displayName": "ProvisionedAt",
+            "rid": "ri.XrpcDispatchEndpoint.provisionedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.XrpcDispatchEndpoint.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "requestCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "RequestCount",
+            "rid": "ri.XrpcDispatchEndpoint.requestCount",
             "status": {
               "type": "active"
             },
@@ -2132,54 +2625,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "nemuriOntologyGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "nemuriOntologyGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.nemuri-ontology-to-repository-anchor.NemuriAgentRegistry",
+          "objectTypeApiName": "NemuriAgentRegistry",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "nemuriOntologyDomainItems",
+          "cardinality": "MANY",
+          "displayName": "nemuriOntologyDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.nemuri-ontology-to-canonical-parent.NemuriAgentRegistry",
+          "objectTypeApiName": "NemuriAgentRegistry",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiNemuri",
-    "description": "Ontology for the Nemuri agent registry, XRPC dispatch layer, and Kotoba worker pipeline that governs Clojure/WASM application lifecycle in the cloud-itonami platform.",
-    "displayName": "Nemuri Registry & XRPC Ontology",
+    "description": "Governed ontology for the Nemuri Clojure/Kotoba appview pipeline covering agent registration, schema definitions, server instances, XRPC dispatch endpoints, and appview artifact deployment.",
+    "displayName": "Nemuri Appview Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-nemuri-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

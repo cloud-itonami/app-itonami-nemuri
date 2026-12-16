@@ -1,8 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { XrpcDispatchEndpoint } from './XrpcDispatchEndpoint.js';
 import type { NemuriAgentRegistry } from './NemuriAgentRegistry.js';
+import type { XrpcDispatchEndpoint } from './XrpcDispatchEndpoint.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,24 +18,34 @@ import type {
 
 export namespace NemuriServerInstance {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'instanceName'
     | 'isHealthy'
-    | 'langgraphVersion'
-    | 'lastHealthCheck'
+    | 'ontologyVerificationState'
+    | 'portNumber'
+    | 'repositoryAnchorId'
+    | 'serverHostname'
+    | 'startedAt'
     | 'updatedAt'
+    | 'uptimeSeconds'
     | 'validationDigest';
 
   export interface Links {
-    readonly registry: $SingleLinkAccessor<NemuriAgentRegistry>;
-    readonly servedEndpoints: XrpcDispatchEndpoint.ObjectSet;
+    readonly dispatchEndpoints: XrpcDispatchEndpoint.ObjectSet;
+    readonly registeredAgents: $SingleLinkAccessor<NemuriAgentRegistry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -69,33 +79,51 @@ export namespace NemuriServerInstance {
     /**
      *   property status: active
      *
-     *   display name: 'InstanceName'
-     */
-    readonly instanceName: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'IsHealthy'
      */
     readonly isHealthy: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LanggraphVersion'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly langgraphVersion: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastHealthCheck'
+     *   display name: 'PortNumber'
      */
-    readonly lastHealthCheck: $PropType['timestamp'] | undefined;
+    readonly portNumber: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ServerHostname'
+     */
+    readonly serverHostname: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StartedAt'
+     */
+    readonly startedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'UpdatedAt'
      */
     readonly updatedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'UptimeSeconds'
+     */
+    readonly uptimeSeconds: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -132,8 +160,8 @@ export interface NemuriServerInstance extends $ObjectTypeDefinition {
     strictProps: NemuriServerInstance.StrictProps;
     requiredProps: 'entityId';
     apiName: 'NemuriServerInstance';
-    description: 'Tracks a running Nemuri server instance including its Clojure runtime and LangGraph configuration.';
-    displayName: 'Server Instance';
+    description: 'Running server instance that hosts the Nemuri XRPC and Kotoba pipeline services.';
+    displayName: 'Nemuri Server Instance';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -141,19 +169,25 @@ export interface NemuriServerInstance extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      registry: $ObjectMetadata.Link<NemuriAgentRegistry, false>;
-      servedEndpoints: $ObjectMetadata.Link<XrpcDispatchEndpoint, true>;
+      dispatchEndpoints: $ObjectMetadata.Link<XrpcDispatchEndpoint, true>;
+      registeredAgents: $ObjectMetadata.Link<NemuriAgentRegistry, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -187,33 +221,51 @@ export interface NemuriServerInstance extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'InstanceName'
-       */
-      instanceName: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'IsHealthy'
        */
       isHealthy: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LanggraphVersion'
+       *   display name: 'OntologyVerificationState'
        */
-      langgraphVersion: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastHealthCheck'
+       *   display name: 'PortNumber'
        */
-      lastHealthCheck: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      portNumber: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ServerHostname'
+       */
+      serverHostname: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StartedAt'
+       */
+      startedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'UpdatedAt'
        */
       updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'UptimeSeconds'
+       */
+      uptimeSeconds: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -1,8 +1,9 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { XrpcDispatchEndpoint } from './XrpcDispatchEndpoint.js';
 import type { NemuriServerInstance } from './NemuriServerInstance.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,20 +20,24 @@ import type {
 export namespace NemuriAgentRegistry {
   export type PropertyKeys =
     | 'agentName'
+    | 'agentVersion'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isActive'
-    | 'lastHeartbeat'
-    | 'registryVersion'
+    | 'ontologyVerificationState'
+    | 'registrationTimestamp'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly managedInstances: NemuriServerInstance.ObjectSet;
-    readonly registeredEndpoints: XrpcDispatchEndpoint.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly serverInstances: NemuriServerInstance.ObjectSet;
   }
 
   export interface Props {
@@ -42,6 +47,18 @@ export namespace NemuriAgentRegistry {
      *   display name: 'AgentName'
      */
     readonly agentName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'AgentVersion'
+     */
+    readonly agentVersion: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -81,15 +98,21 @@ export namespace NemuriAgentRegistry {
     /**
      *   property status: active
      *
-     *   display name: 'LastHeartbeat'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastHeartbeat: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegistryVersion'
+     *   display name: 'RegistrationTimestamp'
      */
-    readonly registryVersion: $PropType['integer'] | undefined;
+    readonly registrationTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -132,8 +155,8 @@ export interface NemuriAgentRegistry extends $ObjectTypeDefinition {
     strictProps: NemuriAgentRegistry.StrictProps;
     requiredProps: 'entityId';
     apiName: 'NemuriAgentRegistry';
-    description: 'Tracks registered Nemuri agents and their operational status within the registry.';
-    displayName: 'Agent Registry';
+    description: 'Registry entry for a Nemuri agent that participates in the Kotoba pipeline and XRPC dispatch network.';
+    displayName: 'Nemuri Agent Registry';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -141,14 +164,15 @@ export interface NemuriAgentRegistry extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      managedInstances: $ObjectMetadata.Link<NemuriServerInstance, true>;
-      registeredEndpoints: $ObjectMetadata.Link<XrpcDispatchEndpoint, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      serverInstances: $ObjectMetadata.Link<NemuriServerInstance, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -160,6 +184,18 @@ export interface NemuriAgentRegistry extends $ObjectTypeDefinition {
        *   display name: 'AgentName'
        */
       agentName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'AgentVersion'
+       */
+      agentVersion: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -199,15 +235,21 @@ export interface NemuriAgentRegistry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastHeartbeat'
+       *   display name: 'OntologyVerificationState'
        */
-      lastHeartbeat: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegistryVersion'
+       *   display name: 'RegistrationTimestamp'
        */
-      registryVersion: $PropertyDef<'integer', 'nullable', 'single'>;
+      registrationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

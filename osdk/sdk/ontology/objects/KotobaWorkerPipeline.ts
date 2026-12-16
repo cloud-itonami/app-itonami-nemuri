@@ -1,6 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
+import type { NemuriSchemaDefinition } from './NemuriSchemaDefinition.js';
 import type { NemuriAppviewArtifact } from './NemuriAppviewArtifact.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -17,23 +18,34 @@ import type {
 
 export namespace KotobaWorkerPipeline {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isPaused'
-    | 'pipelineStage'
-    | 'startedAt'
-    | 'taskCount'
+    | 'lastRunAt'
+    | 'ontologyVerificationState'
+    | 'pipelineName'
+    | 'repositoryAnchorId'
+    | 'throughputPerSecond'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'workerCount';
 
   export interface Links {
-    readonly processedArtifacts: NemuriAppviewArtifact.ObjectSet;
+    readonly deployedArtifacts: NemuriAppviewArtifact.ObjectSet;
+    readonly processedSchemas: NemuriSchemaDefinition.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -73,21 +85,33 @@ export namespace KotobaWorkerPipeline {
     /**
      *   property status: active
      *
-     *   display name: 'PipelineStage'
+     *   display name: 'LastRunAt'
      */
-    readonly pipelineStage: $PropType['string'] | undefined;
+    readonly lastRunAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StartedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly startedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TaskCount'
+     *   display name: 'PipelineName'
      */
-    readonly taskCount: $PropType['integer'] | undefined;
+    readonly pipelineName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ThroughputPerSecond'
+     */
+    readonly throughputPerSecond: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -100,6 +124,12 @@ export namespace KotobaWorkerPipeline {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'WorkerCount'
+     */
+    readonly workerCount: $PropType['integer'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -130,7 +160,7 @@ export interface KotobaWorkerPipeline extends $ObjectTypeDefinition {
     strictProps: KotobaWorkerPipeline.StrictProps;
     requiredProps: 'entityId';
     apiName: 'KotobaWorkerPipeline';
-    description: 'Models the Kotoba S-form worker pipeline that processes Nemuri appview tasks via WASM.';
+    description: 'Kotoba S-form worker pipeline that orchestrates Nemuri appview processing and XRPC dispatch.';
     displayName: 'Kotoba Worker Pipeline';
     icon: {
       type: 'blueprint';
@@ -139,18 +169,25 @@ export interface KotobaWorkerPipeline extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      processedArtifacts: $ObjectMetadata.Link<NemuriAppviewArtifact, true>;
+      deployedArtifacts: $ObjectMetadata.Link<NemuriAppviewArtifact, true>;
+      processedSchemas: $ObjectMetadata.Link<NemuriSchemaDefinition, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -190,21 +227,33 @@ export interface KotobaWorkerPipeline extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PipelineStage'
+       *   display name: 'LastRunAt'
        */
-      pipelineStage: $PropertyDef<'string', 'nullable', 'single'>;
+      lastRunAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StartedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      startedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TaskCount'
+       *   display name: 'PipelineName'
        */
-      taskCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      pipelineName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ThroughputPerSecond'
+       */
+      throughputPerSecond: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -217,6 +266,12 @@ export interface KotobaWorkerPipeline extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'WorkerCount'
+       */
+      workerCount: $PropertyDef<'integer', 'nullable', 'single'>;
     };
     rid: 'ri.KotobaWorkerPipeline';
     status: 'ACTIVE';

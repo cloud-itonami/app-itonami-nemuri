@@ -1,8 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
+import type { XrpcDispatchEndpoint } from './XrpcDispatchEndpoint.js';
 import type { KotobaWorkerPipeline } from './KotobaWorkerPipeline.js';
-import type { NemuriSchemaDefinition } from './NemuriSchemaDefinition.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,7 +18,10 @@ import type {
 
 export namespace NemuriAppviewArtifact {
   export type PropertyKeys =
-    | 'artifactId'
+    | 'artifactName'
+    | 'artifactVersion'
+    | 'bundleSizeBytes'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'deployedAt'
     | 'egressPermitted'
@@ -26,22 +29,41 @@ export namespace NemuriAppviewArtifact {
     | 'executionMode'
     | 'governanceStatus'
     | 'isDeployed'
-    | 'migrationVersion'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly pipeline: $SingleLinkAccessor<KotobaWorkerPipeline>;
-    readonly schemaDefinition: $SingleLinkAccessor<NemuriSchemaDefinition>;
+    readonly deployingPipeline: $SingleLinkAccessor<KotobaWorkerPipeline>;
+    readonly routingEndpoint: $SingleLinkAccessor<XrpcDispatchEndpoint>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ArtifactId'
+     *   display name: 'ArtifactName'
      */
-    readonly artifactId: $PropType['string'] | undefined;
+    readonly artifactName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ArtifactVersion'
+     */
+    readonly artifactVersion: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'BundleSizeBytes'
+     */
+    readonly bundleSizeBytes: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -87,9 +109,15 @@ export namespace NemuriAppviewArtifact {
     /**
      *   property status: active
      *
-     *   display name: 'MigrationVersion'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly migrationVersion: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -132,8 +160,8 @@ export interface NemuriAppviewArtifact extends $ObjectTypeDefinition {
     strictProps: NemuriAppviewArtifact.StrictProps;
     requiredProps: 'entityId';
     apiName: 'NemuriAppviewArtifact';
-    description: 'Represents a deployed appview artifact including its WASM bundle, migrations, and configuration.';
-    displayName: 'Appview Artifact';
+    description: 'Deployed appview artifact (WASM/JS bundle) that renders Nemuri views via the Kotoba worker pipeline.';
+    displayName: 'Nemuri Appview Artifact';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -141,14 +169,14 @@ export interface NemuriAppviewArtifact extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      pipeline: $ObjectMetadata.Link<KotobaWorkerPipeline, false>;
-      schemaDefinition: $ObjectMetadata.Link<NemuriSchemaDefinition, false>;
+      deployingPipeline: $ObjectMetadata.Link<KotobaWorkerPipeline, false>;
+      routingEndpoint: $ObjectMetadata.Link<XrpcDispatchEndpoint, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -157,9 +185,27 @@ export interface NemuriAppviewArtifact extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ArtifactId'
+       *   display name: 'ArtifactName'
        */
-      artifactId: $PropertyDef<'string', 'nullable', 'single'>;
+      artifactName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ArtifactVersion'
+       */
+      artifactVersion: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'BundleSizeBytes'
+       */
+      bundleSizeBytes: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -205,9 +251,15 @@ export interface NemuriAppviewArtifact extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'MigrationVersion'
+       *   display name: 'OntologyVerificationState'
        */
-      migrationVersion: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

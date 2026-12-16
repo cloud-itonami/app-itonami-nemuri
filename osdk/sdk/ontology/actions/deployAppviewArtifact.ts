@@ -11,10 +11,28 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace deployAppviewArtifact {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    artifactId: {
-      displayName: 'ArtifactId';
+    artifactName: {
+      displayName: 'ArtifactName';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    artifactVersion: {
+      displayName: 'ArtifactVersion';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    bundleSizeBytes: {
+      displayName: 'BundleSizeBytes';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -56,14 +74,20 @@ export namespace deployAppviewArtifact {
     isDeployed: {
       displayName: 'IsDeployed';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'boolean';
     };
-    migrationVersion: {
-      displayName: 'MigrationVersion';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
-      type: 'integer';
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,10 +104,16 @@ export namespace deployAppviewArtifact {
   };
 
   /**
-   * Deploys a new version of the appview artifact and runs migrations.
+   * Deploys a Nemuri appview artifact bundle and validates its integrity digest.
    */
   export interface Params {
-    readonly artifactId: ActionParam.PrimitiveType<'string'>;
+    readonly artifactName: ActionParam.PrimitiveType<'string'>;
+
+    readonly artifactVersion: ActionParam.PrimitiveType<'string'>;
+
+    readonly bundleSizeBytes: ActionParam.PrimitiveType<'integer'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -97,9 +127,11 @@ export namespace deployAppviewArtifact {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isDeployed: ActionParam.PrimitiveType<'boolean'>;
+    readonly isDeployed?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly migrationVersion: ActionParam.PrimitiveType<'integer'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +141,7 @@ export namespace deployAppviewArtifact {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Deploys a new version of the appview artifact and runs migrations.
+     * Deploys a Nemuri appview artifact bundle and validates its integrity digest.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: deployAppviewArtifact.Params,
@@ -124,28 +156,32 @@ export namespace deployAppviewArtifact {
 }
 
 /**
- * Deploys a new version of the appview artifact and runs migrations.
+ * Deploys a Nemuri appview artifact bundle and validates its integrity digest.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} artifactId
+ * @param {ActionParam.PrimitiveType<"string">} artifactName
+ * @param {ActionParam.PrimitiveType<"string">} artifactVersion
+ * @param {ActionParam.PrimitiveType<"integer">} bundleSizeBytes
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"timestamp">} [deployedAt]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isDeployed
- * @param {ActionParam.PrimitiveType<"integer">} migrationVersion
+ * @param {ActionParam.PrimitiveType<"boolean">} [isDeployed]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface deployAppviewArtifact extends ActionDefinition<deployAppviewArtifact.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'deployAppviewArtifact';
-    description: 'Deploys a new version of the appview artifact and runs migrations.';
+    description: 'Deploys a Nemuri appview artifact bundle and validates its integrity digest.';
     displayName: 'Deploy Appview Artifact';
     modifiedEntities: {
       NemuriAppviewArtifact: {
