@@ -1,5 +1,5 @@
 export type $ExpectedClientVersion = '2.96.0';
-export const $osdkMetadata = { extraUserAgent: '@itonami/nemuri-registry-xrpc-osdk/1' };
+export const $osdkMetadata = { extraUserAgent: '@itonami/nemuri-ontology-osdk/1' };
 
 export const $ontologyRid = 'ri.ontology.main.ontology.cloud-itonami-app-itonami-nemuri-v1';
 /**

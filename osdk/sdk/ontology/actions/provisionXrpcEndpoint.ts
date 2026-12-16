@@ -11,17 +11,23 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace provisionXrpcEndpoint {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
     };
-    dispatchWeight: {
-      displayName: 'DispatchWeight';
+    dispatchMethod: {
+      displayName: 'DispatchMethod';
       multiplicity: false;
       nullable: false;
-      type: 'double';
+      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -53,17 +59,35 @@ export namespace provisionXrpcEndpoint {
       nullable: false;
       type: 'string';
     };
-    isSecure: {
-      displayName: 'IsSecure';
+    isActive: {
+      displayName: 'IsActive';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'boolean';
     };
-    lastProvisioned: {
-      displayName: 'LastProvisioned';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    provisionedAt: {
+      displayName: 'ProvisionedAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    requestCount: {
+      displayName: 'RequestCount';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,12 +104,14 @@ export namespace provisionXrpcEndpoint {
   };
 
   /**
-   * Provisions a new XRPC dispatch endpoint and links it to the agent registry.
+   * Provisions a new XRPC dispatch endpoint and binds it to a Nemuri server instance.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly dispatchWeight: ActionParam.PrimitiveType<'double'>;
+    readonly dispatchMethod: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -97,9 +123,15 @@ export namespace provisionXrpcEndpoint {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isSecure: ActionParam.PrimitiveType<'boolean'>;
+    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly lastProvisioned?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly provisionedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly requestCount: ActionParam.PrimitiveType<'integer'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +141,7 @@ export namespace provisionXrpcEndpoint {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Provisions a new XRPC dispatch endpoint and links it to the agent registry.
+     * Provisions a new XRPC dispatch endpoint and binds it to a Nemuri server instance.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: provisionXrpcEndpoint.Params,
@@ -124,28 +156,32 @@ export namespace provisionXrpcEndpoint {
 }
 
 /**
- * Provisions a new XRPC dispatch endpoint and links it to the agent registry.
+ * Provisions a new XRPC dispatch endpoint and binds it to a Nemuri server instance.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"double">} dispatchWeight
+ * @param {ActionParam.PrimitiveType<"string">} dispatchMethod
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} endpointPath
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isSecure
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastProvisioned]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [provisionedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"integer">} requestCount
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface provisionXrpcEndpoint extends ActionDefinition<provisionXrpcEndpoint.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'provisionXrpcEndpoint';
-    description: 'Provisions a new XRPC dispatch endpoint and links it to the agent registry.';
+    description: 'Provisions a new XRPC dispatch endpoint and binds it to a Nemuri server instance.';
     displayName: 'Provision XRPC Endpoint';
     modifiedEntities: {
       XrpcDispatchEndpoint: {

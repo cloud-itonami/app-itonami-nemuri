@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace healthCheckServer {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -41,26 +47,38 @@ export namespace healthCheckServer {
       nullable: false;
       type: 'string';
     };
-    instanceName: {
-      displayName: 'InstanceName';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     isHealthy: {
       displayName: 'IsHealthy';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'boolean';
     };
-    langgraphVersion: {
-      displayName: 'LanggraphVersion';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    portNumber: {
+      displayName: 'PortNumber';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    serverHostname: {
+      displayName: 'ServerHostname';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    lastHealthCheck: {
-      displayName: 'LastHealthCheck';
+    startedAt: {
+      displayName: 'StartedAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
@@ -71,6 +89,12 @@ export namespace healthCheckServer {
       nullable: true;
       type: 'timestamp';
     };
+    uptimeSeconds: {
+      displayName: 'UptimeSeconds';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
+    };
     validationDigest: {
       displayName: 'ValidationDigest';
       multiplicity: false;
@@ -80,9 +104,11 @@ export namespace healthCheckServer {
   };
 
   /**
-   * Performs a health check on the server instance and updates its status.
+   * Executes a health check against a Nemuri server instance and updates its isHealthy property.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -93,15 +119,21 @@ export namespace healthCheckServer {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly instanceName: ActionParam.PrimitiveType<'string'>;
+    readonly isHealthy?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly isHealthy: ActionParam.PrimitiveType<'boolean'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly langgraphVersion: ActionParam.PrimitiveType<'string'>;
+    readonly portNumber: ActionParam.PrimitiveType<'integer'>;
 
-    readonly lastHealthCheck?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly serverHostname: ActionParam.PrimitiveType<'string'>;
+
+    readonly startedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly uptimeSeconds: ActionParam.PrimitiveType<'double'>;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
   }
@@ -109,7 +141,7 @@ export namespace healthCheckServer {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Performs a health check on the server instance and updates its status.
+     * Executes a health check against a Nemuri server instance and updates its isHealthy property.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: healthCheckServer.Params,
@@ -124,28 +156,32 @@ export namespace healthCheckServer {
 }
 
 /**
- * Performs a health check on the server instance and updates its status.
+ * Executes a health check against a Nemuri server instance and updates its isHealthy property.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} instanceName
- * @param {ActionParam.PrimitiveType<"boolean">} isHealthy
- * @param {ActionParam.PrimitiveType<"string">} langgraphVersion
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastHealthCheck]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isHealthy]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"integer">} portNumber
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} serverHostname
+ * @param {ActionParam.PrimitiveType<"timestamp">} [startedAt]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
+ * @param {ActionParam.PrimitiveType<"double">} uptimeSeconds
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface healthCheckServer extends ActionDefinition<healthCheckServer.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'healthCheckServer';
-    description: 'Performs a health check on the server instance and updates its status.';
+    description: 'Executes a health check against a Nemuri server instance and updates its isHealthy property.';
     displayName: 'Health Check Server';
     modifiedEntities: {
       NemuriServerInstance: {

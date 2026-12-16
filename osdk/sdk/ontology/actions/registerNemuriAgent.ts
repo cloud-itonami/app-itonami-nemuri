@@ -17,6 +17,18 @@ export namespace registerNemuriAgent {
       nullable: false;
       type: 'string';
     };
+    agentVersion: {
+      displayName: 'AgentVersion';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -50,20 +62,26 @@ export namespace registerNemuriAgent {
     isActive: {
       displayName: 'IsActive';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'boolean';
     };
-    lastHeartbeat: {
-      displayName: 'LastHeartbeat';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
     };
-    registryVersion: {
-      displayName: 'RegistryVersion';
+    registrationTimestamp: {
+      displayName: 'RegistrationTimestamp';
       multiplicity: false;
       nullable: false;
-      type: 'integer';
+      type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,10 +98,14 @@ export namespace registerNemuriAgent {
   };
 
   /**
-   * Registers a new Nemuri agent in the registry and activates it.
+   * Registers a new Nemuri agent in the ontology with validation digest and execution mode binding.
    */
   export interface Params {
     readonly agentName: ActionParam.PrimitiveType<'string'>;
+
+    readonly agentVersion: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -95,11 +117,13 @@ export namespace registerNemuriAgent {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isActive: ActionParam.PrimitiveType<'boolean'>;
+    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly lastHeartbeat?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly registryVersion: ActionParam.PrimitiveType<'integer'>;
+    readonly registrationTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +133,7 @@ export namespace registerNemuriAgent {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Registers a new Nemuri agent in the registry and activates it.
+     * Registers a new Nemuri agent in the ontology with validation digest and execution mode binding.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerNemuriAgent.Params,
@@ -124,28 +148,31 @@ export namespace registerNemuriAgent {
 }
 
 /**
- * Registers a new Nemuri agent in the registry and activates it.
+ * Registers a new Nemuri agent in the ontology with validation digest and execution mode binding.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
  * @param {ActionParam.PrimitiveType<"string">} agentName
+ * @param {ActionParam.PrimitiveType<"string">} agentVersion
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isActive
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastHeartbeat]
- * @param {ActionParam.PrimitiveType<"integer">} registryVersion
+ * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} registrationTimestamp
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface registerNemuriAgent extends ActionDefinition<registerNemuriAgent.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerNemuriAgent';
-    description: 'Registers a new Nemuri agent in the registry and activates it.';
+    description: 'Registers a new Nemuri agent in the ontology with validation digest and execution mode binding.';
     displayName: 'Register Nemuri Agent';
     modifiedEntities: {
       NemuriAgentRegistry: {

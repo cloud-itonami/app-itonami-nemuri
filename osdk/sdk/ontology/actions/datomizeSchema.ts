@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace datomizeSchema {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -47,10 +53,10 @@ export namespace datomizeSchema {
       nullable: false;
       type: 'string';
     };
-    isCanonical: {
-      displayName: 'IsCanonical';
+    isMigratable: {
+      displayName: 'IsMigratable';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'boolean';
     };
     lastModified: {
@@ -59,8 +65,26 @@ export namespace datomizeSchema {
       nullable: true;
       type: 'timestamp';
     };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     schemaName: {
       displayName: 'SchemaName';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    schemaVersion: {
+      displayName: 'SchemaVersion';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -80,9 +104,11 @@ export namespace datomizeSchema {
   };
 
   /**
-   * Runs the edn-datomize script to convert the schema definition into datoms.
+   * Datomizes an EDN schema definition into the Nemuri structured data format.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly datomCount: ActionParam.PrimitiveType<'integer'>;
@@ -95,11 +121,17 @@ export namespace datomizeSchema {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isCanonical: ActionParam.PrimitiveType<'boolean'>;
+    readonly isMigratable?: ActionParam.PrimitiveType<'boolean'> | null;
 
     readonly lastModified?: ActionParam.PrimitiveType<'timestamp'> | null;
 
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly schemaName: ActionParam.PrimitiveType<'string'>;
+
+    readonly schemaVersion: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +141,7 @@ export namespace datomizeSchema {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Runs the edn-datomize script to convert the schema definition into datoms.
+     * Datomizes an EDN schema definition into the Nemuri structured data format.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: datomizeSchema.Params,
@@ -124,28 +156,32 @@ export namespace datomizeSchema {
 }
 
 /**
- * Runs the edn-datomize script to convert the schema definition into datoms.
+ * Datomizes an EDN schema definition into the Nemuri structured data format.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"integer">} datomCount
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isCanonical
+ * @param {ActionParam.PrimitiveType<"boolean">} [isMigratable]
  * @param {ActionParam.PrimitiveType<"timestamp">} [lastModified]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} schemaName
+ * @param {ActionParam.PrimitiveType<"string">} schemaVersion
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface datomizeSchema extends ActionDefinition<datomizeSchema.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'datomizeSchema';
-    description: 'Runs the edn-datomize script to convert the schema definition into datoms.';
+    description: 'Datomizes an EDN schema definition into the Nemuri structured data format.';
     displayName: 'Datomize Schema';
     modifiedEntities: {
       NemuriSchemaDefinition: {

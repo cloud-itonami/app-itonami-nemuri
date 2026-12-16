@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,73 +34,171 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-nemuri under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
 
 export const objNemuriAgentRegistry = defineObject({
   apiName: "NemuriAgentRegistry",
-  displayName: "Agent Registry",
-  pluralDisplayName: "Agent Registrys",
-  description: "Tracks registered Nemuri agents and their operational status within the registry.",
+  displayName: "Nemuri Agent Registry",
+  pluralDisplayName: "Nemuri Agent Registrys",
+  description: "Registry entry for a Nemuri agent that participates in the Kotoba pipeline and XRPC dispatch network.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     agentName: str(),
-    registryVersion: int(),
+    agentVersion: str(),
+    registrationTimestamp: ts(),
     isActive: bool(),
-    lastHeartbeat: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objNemuriSchemaDefinition = defineObject({
+  apiName: "NemuriSchemaDefinition",
+  displayName: "Nemuri Schema Definition",
+  pluralDisplayName: "Nemuri Schema Definitions",
+  description: "Datomized EDN schema definition used by the Nemuri pipeline for structured data transformation.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    schemaName: str(),
+    schemaVersion: str(),
+    datomCount: int(),
+    lastModified: ts(),
+    isMigratable: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objNemuriServerInstance = defineObject({
+  apiName: "NemuriServerInstance",
+  displayName: "Nemuri Server Instance",
+  pluralDisplayName: "Nemuri Server Instances",
+  description: "Running server instance that hosts the Nemuri XRPC and Kotoba pipeline services.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    serverHostname: str(),
+    portNumber: int(),
+    uptimeSeconds: dbl(),
+    startedAt: ts(),
+    isHealthy: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -107,20 +208,51 @@ export const objXrpcDispatchEndpoint = defineObject({
   apiName: "XrpcDispatchEndpoint",
   displayName: "XRPC Dispatch Endpoint",
   pluralDisplayName: "XRPC Dispatch Endpoints",
-  description: "Represents an XRPC endpoint used for agent-to-agent communication and dispatch routing.",
+  description: "Provisioned XRPC endpoint that routes AT Protocol requests to Nemuri server instances.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     endpointPath: str(),
-    dispatchWeight: dbl(),
-    isSecure: bool(),
-    lastProvisioned: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    dispatchMethod: str(),
+    requestCount: int(),
+    provisionedAt: ts(),
+    isActive: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objNemuriAppviewArtifact = defineObject({
+  apiName: "NemuriAppviewArtifact",
+  displayName: "Nemuri Appview Artifact",
+  pluralDisplayName: "Nemuri Appview Artifacts",
+  description: "Deployed appview artifact (WASM/JS bundle) that renders Nemuri views via the Kotoba worker pipeline.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    artifactName: str(),
+    artifactVersion: str(),
+    bundleSizeBytes: int(),
+    deployedAt: ts(),
+    isDeployed: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -130,220 +262,201 @@ export const objKotobaWorkerPipeline = defineObject({
   apiName: "KotobaWorkerPipeline",
   displayName: "Kotoba Worker Pipeline",
   pluralDisplayName: "Kotoba Worker Pipelines",
-  description: "Models the Kotoba S-form worker pipeline that processes Nemuri appview tasks via WASM.",
+  description: "Kotoba S-form worker pipeline that orchestrates Nemuri appview processing and XRPC dispatch.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    pipelineStage: str(),
-    taskCount: int(),
+    pipelineName: str(),
+    workerCount: int(),
+    throughputPerSecond: dbl(),
+    lastRunAt: ts(),
     isPaused: bool(),
-    startedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objNemuriAppviewArtifact = defineObject({
-  apiName: "NemuriAppviewArtifact",
-  displayName: "Appview Artifact",
-  pluralDisplayName: "Appview Artifacts",
-  description: "Represents a deployed appview artifact including its WASM bundle, migrations, and configuration.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    artifactId: str(),
-    migrationVersion: int(),
-    isDeployed: bool(),
-    deployedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objNemuriServerInstance = defineObject({
-  apiName: "NemuriServerInstance",
-  displayName: "Server Instance",
-  pluralDisplayName: "Server Instances",
-  description: "Tracks a running Nemuri server instance including its Clojure runtime and LangGraph configuration.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    instanceName: str(),
-    langgraphVersion: str(),
-    isHealthy: bool(),
-    lastHealthCheck: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objNemuriSchemaDefinition = defineObject({
-  apiName: "NemuriSchemaDefinition",
-  displayName: "Schema Definition",
-  pluralDisplayName: "Schema Definitions",
-  description: "Represents a Nemuri schema definition (schema.edn) used for datomization and data modeling.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    schemaName: str(),
-    datomCount: int(),
-    isCanonical: bool(),
-    lastModified: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const linkAgentRegistryEndpoint = defineLink({
-  apiName: "agentRegistryEndpoint",
+export const linkAgentAssignedToServer = defineLink({
+  apiName: "agentAssignedToServer",
   one: {
     object: objNemuriAgentRegistry,
     metadata: {
-      apiName: "registeredEndpoints",
-      displayName: "registeredEndpoints",
-      pluralDisplayName: "registeredEndpoints",
+      apiName: "serverInstances",
+      displayName: "serverInstances",
+      pluralDisplayName: "serverInstances",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objXrpcDispatchEndpoint,
+    object: objNemuriServerInstance,
     metadata: {
-      apiName: "registryEntry",
-      displayName: "registryEntry",
-      pluralDisplayName: "registryEntry",
+      apiName: "registeredAgents",
+      displayName: "registeredAgents",
+      pluralDisplayName: "registeredAgents",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkPipelineAppviewArtifact = defineLink({
-  apiName: "pipelineAppviewArtifact",
+export const linkServerHostsEndpoint = defineLink({
+  apiName: "serverHostsEndpoint",
+  one: {
+    object: objNemuriServerInstance,
+    metadata: {
+      apiName: "dispatchEndpoints",
+      displayName: "dispatchEndpoints",
+      pluralDisplayName: "dispatchEndpoints",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objXrpcDispatchEndpoint,
+    metadata: {
+      apiName: "hostingServer",
+      displayName: "hostingServer",
+      pluralDisplayName: "hostingServer",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkEndpointRoutesToArtifact = defineLink({
+  apiName: "endpointRoutesToArtifact",
+  one: {
+    object: objXrpcDispatchEndpoint,
+    metadata: {
+      apiName: "routedArtifacts",
+      displayName: "routedArtifacts",
+      pluralDisplayName: "routedArtifacts",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objNemuriAppviewArtifact,
+    metadata: {
+      apiName: "routingEndpoint",
+      displayName: "routingEndpoint",
+      pluralDisplayName: "routingEndpoint",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkPipelineProcessesSchema = defineLink({
+  apiName: "pipelineProcessesSchema",
   one: {
     object: objKotobaWorkerPipeline,
     metadata: {
-      apiName: "processedArtifacts",
-      displayName: "processedArtifacts",
-      pluralDisplayName: "processedArtifacts",
+      apiName: "processedSchemas",
+      displayName: "processedSchemas",
+      pluralDisplayName: "processedSchemas",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objNemuriAppviewArtifact,
-    metadata: {
-      apiName: "pipeline",
-      displayName: "pipeline",
-      pluralDisplayName: "pipeline",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkServerInstanceEndpoint = defineLink({
-  apiName: "serverInstanceEndpoint",
-  one: {
-    object: objNemuriServerInstance,
-    metadata: {
-      apiName: "servedEndpoints",
-      displayName: "servedEndpoints",
-      pluralDisplayName: "servedEndpoints",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objXrpcDispatchEndpoint,
-    metadata: {
-      apiName: "serverInstance",
-      displayName: "serverInstance",
-      pluralDisplayName: "serverInstance",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkSchemaArtifactDefinition = defineLink({
-  apiName: "schemaArtifactDefinition",
-  one: {
     object: objNemuriSchemaDefinition,
     metadata: {
-      apiName: "governedArtifacts",
-      displayName: "governedArtifacts",
-      pluralDisplayName: "governedArtifacts",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objNemuriAppviewArtifact,
-    metadata: {
-      apiName: "schemaDefinition",
-      displayName: "schemaDefinition",
-      pluralDisplayName: "schemaDefinition",
+      apiName: "processingPipeline",
+      displayName: "processingPipeline",
+      pluralDisplayName: "processingPipeline",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkRegistryServerInstance = defineLink({
-  apiName: "registryServerInstance",
+export const linkPipelineDeploysArtifact = defineLink({
+  apiName: "pipelineDeploysArtifact",
   one: {
-    object: objNemuriAgentRegistry,
+    object: objKotobaWorkerPipeline,
     metadata: {
-      apiName: "managedInstances",
-      displayName: "managedInstances",
-      pluralDisplayName: "managedInstances",
+      apiName: "deployedArtifacts",
+      displayName: "deployedArtifacts",
+      pluralDisplayName: "deployedArtifacts",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objNemuriServerInstance,
+    object: objNemuriAppviewArtifact,
     metadata: {
-      apiName: "registry",
-      displayName: "registry",
-      pluralDisplayName: "registry",
+      apiName: "deployingPipeline",
+      displayName: "deployingPipeline",
+      pluralDisplayName: "deployingPipeline",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "nemuriOntologyToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "nemuriOntologyGovernedRecords",
+      displayName: "nemuriOntologyGovernedRecords",
+      pluralDisplayName: "nemuriOntologyGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objNemuriAgentRegistry,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "nemuriOntologyToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "nemuriOntologyDomainItems",
+      displayName: "nemuriOntologyDomainItems",
+      pluralDisplayName: "nemuriOntologyDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objNemuriAgentRegistry,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
 export const actionRegisterNemuriAgent = defineCreateObjectAction({
   objectType: objNemuriAgentRegistry,
   apiName: "register-nemuri-agent",
   displayName: "Register Nemuri Agent",
-  description: "Registers a new Nemuri agent in the registry and activates it.",
+  description: "Registers a new Nemuri agent in the ontology with validation digest and execution mode binding.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     agentName: reqStr(),
-    registryVersion: reqInt(),
-    isActive: reqBool(),
+    agentVersion: reqStr(),
+    registrationTimestamp: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -356,32 +469,13 @@ export const actionProvisionXrpcEndpoint = defineCreateObjectAction({
   objectType: objXrpcDispatchEndpoint,
   apiName: "provision-xrpc-endpoint",
   displayName: "Provision XRPC Endpoint",
-  description: "Provisions a new XRPC dispatch endpoint and links it to the agent registry.",
+  description: "Provisions a new XRPC dispatch endpoint and binds it to a Nemuri server instance.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     endpointPath: reqStr(),
-    dispatchWeight: reqDbl(),
-    isSecure: reqBool(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionPauseKotobaPipeline = defineCreateObjectAction({
-  objectType: objKotobaWorkerPipeline,
-  apiName: "pause-kotoba-pipeline",
-  displayName: "Pause Kotoba Pipeline",
-  description: "Pauses the Kotoba worker pipeline to prevent further task dispatch.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    pipelineStage: reqStr(),
-    taskCount: reqInt(),
-    isPaused: reqBool(),
+    dispatchMethod: reqStr(),
+    requestCount: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -394,13 +488,32 @@ export const actionDeployAppviewArtifact = defineCreateObjectAction({
   objectType: objNemuriAppviewArtifact,
   apiName: "deploy-appview-artifact",
   displayName: "Deploy Appview Artifact",
-  description: "Deploys a new version of the appview artifact and runs migrations.",
+  description: "Deploys a Nemuri appview artifact bundle and validates its integrity digest.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    artifactId: reqStr(),
-    migrationVersion: reqInt(),
-    isDeployed: reqBool(),
+    artifactName: reqStr(),
+    artifactVersion: reqStr(),
+    bundleSizeBytes: reqInt(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionPauseKotobaPipeline = defineCreateObjectAction({
+  objectType: objKotobaWorkerPipeline,
+  apiName: "pause-kotoba-pipeline",
+  displayName: "Pause Kotoba Pipeline",
+  description: "Pauses the Kotoba worker pipeline to prevent further processing until resumed.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    pipelineName: reqStr(),
+    workerCount: reqInt(),
+    throughputPerSecond: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -413,13 +526,13 @@ export const actionHealthCheckServer = defineCreateObjectAction({
   objectType: objNemuriServerInstance,
   apiName: "health-check-server",
   displayName: "Health Check Server",
-  description: "Performs a health check on the server instance and updates its status.",
+  description: "Executes a health check against a Nemuri server instance and updates its isHealthy property.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    instanceName: reqStr(),
-    langgraphVersion: reqStr(),
-    isHealthy: reqBool(),
+    serverHostname: reqStr(),
+    portNumber: reqInt(),
+    uptimeSeconds: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -432,13 +545,13 @@ export const actionDatomizeSchema = defineCreateObjectAction({
   objectType: objNemuriSchemaDefinition,
   apiName: "datomize-schema",
   displayName: "Datomize Schema",
-  description: "Runs the edn-datomize script to convert the schema definition into datoms.",
+  description: "Datomizes an EDN schema definition into the Nemuri structured data format.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     schemaName: reqStr(),
+    schemaVersion: reqStr(),
     datomCount: reqInt(),
-    isCanonical: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

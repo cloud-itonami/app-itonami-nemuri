@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { NemuriAppviewArtifact } from './NemuriAppviewArtifact.js';
+import type { KotobaWorkerPipeline } from './KotobaWorkerPipeline.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,23 +17,33 @@ import type {
 
 export namespace NemuriSchemaDefinition {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'datomCount'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isCanonical'
+    | 'isMigratable'
     | 'lastModified'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'schemaName'
+    | 'schemaVersion'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly governedArtifacts: NemuriAppviewArtifact.ObjectSet;
+    readonly processingPipeline: $SingleLinkAccessor<KotobaWorkerPipeline>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -73,9 +83,9 @@ export namespace NemuriSchemaDefinition {
     /**
      *   property status: active
      *
-     *   display name: 'IsCanonical'
+     *   display name: 'IsMigratable'
      */
-    readonly isCanonical: $PropType['boolean'] | undefined;
+    readonly isMigratable: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -85,9 +95,27 @@ export namespace NemuriSchemaDefinition {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'SchemaName'
      */
     readonly schemaName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemaVersion'
+     */
+    readonly schemaVersion: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,8 +158,8 @@ export interface NemuriSchemaDefinition extends $ObjectTypeDefinition {
     strictProps: NemuriSchemaDefinition.StrictProps;
     requiredProps: 'entityId';
     apiName: 'NemuriSchemaDefinition';
-    description: 'Represents a Nemuri schema definition (schema.edn) used for datomization and data modeling.';
-    displayName: 'Schema Definition';
+    description: 'Datomized EDN schema definition used by the Nemuri pipeline for structured data transformation.';
+    displayName: 'Nemuri Schema Definition';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -139,18 +167,24 @@ export interface NemuriSchemaDefinition extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      governedArtifacts: $ObjectMetadata.Link<NemuriAppviewArtifact, true>;
+      processingPipeline: $ObjectMetadata.Link<KotobaWorkerPipeline, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -190,9 +224,9 @@ export interface NemuriSchemaDefinition extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsCanonical'
+       *   display name: 'IsMigratable'
        */
-      isCanonical: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isMigratable: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -202,9 +236,27 @@ export interface NemuriSchemaDefinition extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'SchemaName'
        */
       schemaName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemaVersion'
+       */
+      schemaVersion: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
